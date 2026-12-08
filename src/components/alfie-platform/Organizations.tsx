@@ -19,6 +19,8 @@ type Org = {
   image: string;
   layout: "full" | "offset" | "pair";
   pairImage?: string;
+  /* A quiet trace line under the image caption, never the main show. */
+  trace?: string;
 };
 
 const organizations: Org[] = [
@@ -37,6 +39,7 @@ const organizations: Org[] = [
       "Close, reconciliations, payables, receivables, treasury, planning and reporting across entities, currencies and systems. One core, with industry packs for manufacturing, mining, construction and more, so the work fits how each business actually runs. Alfie prepares journal entries, reviews and reports for human sign-off. It does not replace the ERP or the ledger. It makes the team above them faster and more certain.",
     image: orgEnterprise,
     layout: "offset",
+    trace: "Manufacturing \u00b7 Mining \u00b7 Construction \u00b7 Energy \u00b7 Logistics \u00b7 Healthcare",
   },
   {
     name: "Government",
@@ -63,9 +66,16 @@ function OrgImage({ org }: { org: Org }) {
       <div className={`${GRID} mt-14 md:mt-20`}>
         <Reveal className="lg:col-span-4 lg:col-start-3">
           <img src={org.image} alt={org.name} loading="lazy" className="aspect-[3/2] w-full object-cover" />
-          <p className={`${CAPTION} mt-4`} style={{ color: GREY }}>
-            Alfie for {org.name.toLowerCase()}
-          </p>
+          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1">
+            <p className={CAPTION} style={{ color: GREY_SMALL }}>
+              Alfie for {org.name.toLowerCase()}
+            </p>
+            {org.trace && (
+              <p className={CAPTION} style={{ color: GREY_SMALL }}>
+                {org.trace}
+              </p>
+            )}
+          </div>
         </Reveal>
       </div>
     );
@@ -75,7 +85,7 @@ function OrgImage({ org }: { org: Org }) {
       <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-6">
         <Reveal className="lg:col-span-4">
           <img src={org.image} alt={org.name} loading="lazy" className="aspect-[3/2] w-full object-cover" />
-          <p className={`${CAPTION} mt-4`} style={{ color: GREY }}>
+          <p className={`${CAPTION} mt-4`} style={{ color: GREY_SMALL }}>
             Alfie for {org.name.toLowerCase()}
           </p>
         </Reveal>
@@ -93,7 +103,7 @@ function OrgImage({ org }: { org: Org }) {
   return (
     <Reveal className="mt-14 md:mt-20">
       <img src={org.image} alt={org.name} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[16/9]" />
-      <p className={`${CAPTION} mt-4`} style={{ color: GREY }}>
+      <p className={`${CAPTION} mt-4`} style={{ color: GREY_SMALL }}>
         Alfie for {org.name.toLowerCase()}
       </p>
     </Reveal>
