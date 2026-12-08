@@ -43,7 +43,7 @@ const organizations: Org[] = [
       "Close, reconciliations, payables, receivables, treasury, planning and reporting across entities, currencies and systems. One core, with industry packs for manufacturing, mining, construction and more, so the work fits how each business actually runs. Alfie prepares journal entries, reviews and reports for human sign-off. It does not replace the ERP or the ledger. It makes the team above them faster and more certain.",
     image: orgEnterprise,
     layout: "offset",
-    trace: "Manufacturing \u00b7 Mining \u00b7 Construction",
+    trace: "Manufacturing \u00b7 Mining \u00b7 Construction \u00b7 Energy \u00b7 Logistics \u00b7 Healthcare",
   },
   {
     name: "Government",
