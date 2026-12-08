@@ -1,15 +1,13 @@
 import alfieLogo from "@/assets/alfie-logo.png";
 import { Link } from "@/lib/router";
-import { GREY, GREY_SMALL, MARGIN } from "./design";
+import { GREY, GREY_SMALL, MARGIN, META } from "./design";
 
-/* Footer matched to the reference layout: glyph alone in the first
-   column, second column empty, link columns from the third column
-   across, and a bottom block far below aligned to the same grid.
-   One text size throughout (16px on a 26px pitch); hierarchy is
-   purely by grey value, headings #949494, links #757575. No rule,
-   whitespace separates. */
+/* Footer in the reference philosophy: same white ground, no top
+   rule, a long stretch of white above it, the mark large in the
+   left column and link columns on the grid. Headings and links are
+   the same grey at the same size; nothing is darker or bolder. */
 
-const columns: { title: string; links: { label: string; to: string }[] }[] = [
+const footerCols: { title: string; links: { label: string; to?: string; href?: string }[] }[] = [
   {
     title: "Product",
     links: [
@@ -17,7 +15,6 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
       { label: "Assistant", to: "/#capabilities" },
       { label: "Actions", to: "/#capabilities" },
       { label: "Platform", to: "/#capabilities" },
-      { label: "Developers", to: "/developers" },
     ],
   },
   {
@@ -30,12 +27,22 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
     ],
   },
   {
-    title: "Trust",
+    title: "Developers",
     links: [
-      { label: "Trust overview", to: "/trust" },
+      { label: "Documentation", to: "/developers#documentation" },
+      { label: "API Reference", to: "/developers#api-reference" },
+      { label: "Integrations", to: "/developers#integrations" },
+      { label: "Changelog", to: "/developers#changelog" },
+    ],
+  },
+  {
+    title: "Trust and Legal",
+    links: [
       { label: "Security", to: "/trust#security" },
       { label: "Compliance", to: "/trust#compliance" },
       { label: "Responsible AI", to: "/trust#responsible-ai" },
+      { label: "Privacy", to: "/privacy" },
+      { label: "Terms", to: "/terms" },
     ],
   },
   {
@@ -43,35 +50,48 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "About", to: "/about" },
       { label: "Contact", to: "/contact" },
+      { label: "LinkedIn", href: "https://www.linkedin.com" },
     ],
   },
 ];
 
-const TEXT = "text-[16px] font-normal leading-[26px]";
-
 export default function AlfieFooter() {
   return (
     <footer className={`${MARGIN} mt-40 pb-10 md:mt-[250px]`}>
-      <div className="grid grid-cols-2 gap-x-10 gap-y-12 lg:grid-cols-6">
-        <div className="col-span-2 lg:col-span-1">
-          <img src={alfieLogo} alt="Alfie logo" className="h-8 w-auto" />
+      <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
+        <div>
+          <img src={alfieLogo} alt="Alfie logo" className="h-14 w-auto" />
+          <p className={`${META} mt-6 max-w-[240px]`} style={{ color: GREY_SMALL }}>
+            The intelligence layer for financial systems. Built by Renda.
+          </p>
         </div>
-        <div className="hidden lg:block" />
-        {columns.map((col) => (
+        {footerCols.map((col) => (
           <div key={col.title}>
-            <p className={`${TEXT} mb-5`} style={{ color: GREY }}>
+            <p className={META} style={{ color: GREY }}>
               {col.title}
             </p>
-            <ul>
+            <ul className="mt-2">
               {col.links.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    className={`${TEXT} transition-colors hover:text-white`}
-                    style={{ color: GREY_SMALL }}
-                  >
-                    {link.label}
-                  </Link>
+                <li key={link.label} className="leading-[27px]">
+                  {link.href ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`${META} transition-colors hover:text-white`}
+                      style={{ color: GREY_SMALL }}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.to ?? "/"}
+                      className={`${META} transition-colors hover:text-white`}
+                      style={{ color: GREY_SMALL }}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -79,39 +99,23 @@ export default function AlfieFooter() {
         ))}
       </div>
 
-      <div className="mt-36 grid grid-cols-2 items-end gap-x-10 gap-y-12 md:mt-[216px] lg:grid-cols-6">
-        <div className="hidden lg:col-span-2 lg:block" />
-        <p className={TEXT} style={{ color: GREY_SMALL }}>
+      <div className="mt-24 grid gap-x-10 gap-y-3 md:mt-32 lg:grid-cols-6">
+        <p className={`${META} lg:col-start-2`} style={{ color: GREY_SMALL }}>
           © 2026 Alfie
         </p>
-        <p className={TEXT} style={{ color: GREY_SMALL }}>
-          Currently in development
+        <p className={`${META} lg:col-span-2 lg:col-start-4`} style={{ color: GREY_SMALL }}>
+          Currently in development. Coming soon.
         </p>
-        <ul>
-          <li>
-            <Link to="/privacy" className={`${TEXT} transition-colors hover:text-white`} style={{ color: GREY_SMALL }}>
-              Privacy
-            </Link>
-          </li>
-          <li>
-            <Link to="/terms" className={`${TEXT} transition-colors hover:text-white`} style={{ color: GREY_SMALL }}>
-              Terms
-            </Link>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a
-              href="https://www.linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className={`${TEXT} transition-colors hover:text-white`}
-              style={{ color: GREY_SMALL }}
-            >
-              LinkedIn
-            </a>
-          </li>
-        </ul>
+        <p className={`${META} lg:col-start-6 lg:text-right`} style={{ color: GREY_SMALL }}>
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-white"
+          >
+            LinkedIn
+          </a>
+        </p>
       </div>
     </footer>
   );
