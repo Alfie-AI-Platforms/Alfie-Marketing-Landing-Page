@@ -11,19 +11,19 @@ const footerCols: { title: string; links: { label: string; to?: string; href?: s
   {
     title: "Product",
     links: [
-      { label: "Intelligence", to: "/#capabilities" },
-      { label: "Assistant", to: "/#capabilities" },
-      { label: "Actions", to: "/#capabilities" },
-      { label: "Platform", to: "/#capabilities" },
+      { label: "Intelligence", to: "/intelligence" },
+      { label: "Assistant", to: "/assistant" },
+      { label: "Actions", to: "/actions" },
+      { label: "Platform", to: "/platform" },
     ],
   },
   {
     title: "Solutions",
     links: [
-      { label: "Insurance", to: "/#organizations" },
-      { label: "Enterprise Finance", to: "/#organizations" },
-      { label: "Government", to: "/#organizations" },
-      { label: "Financial Institutions", to: "/#organizations" },
+      { label: "Insurance", to: "/insurance" },
+      { label: "Enterprise Finance", to: "/enterprise-finance" },
+      { label: "Government", to: "/government" },
+      { label: "Financial Institutions", to: "/financial-institutions" },
     ],
   },
   {

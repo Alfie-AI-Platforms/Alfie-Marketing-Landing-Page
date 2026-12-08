@@ -7,6 +7,13 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import { ActionsPage, AssistantPage, IntelligencePage, PlatformPage } from "./pages/ProductPages";
+import {
+  EnterpriseFinancePage,
+  FinancialInstitutionsPage,
+  GovernmentPage,
+  InsurancePage,
+} from "./pages/SolutionPages";
 
 export default function App() {
   const { path, hash } = useRoute();
@@ -41,6 +48,22 @@ export default function App() {
       return <Privacy />;
     case "/terms":
       return <Terms />;
+    case "/intelligence":
+      return <IntelligencePage />;
+    case "/assistant":
+      return <AssistantPage />;
+    case "/actions":
+      return <ActionsPage />;
+    case "/platform":
+      return <PlatformPage />;
+    case "/insurance":
+      return <InsurancePage />;
+    case "/enterprise-finance":
+      return <EnterpriseFinancePage />;
+    case "/government":
+      return <GovernmentPage />;
+    case "/financial-institutions":
+      return <FinancialInstitutionsPage />;
     default:
       return <AlfiePlatform />;
   }

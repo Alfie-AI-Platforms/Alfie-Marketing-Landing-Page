@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { Link } from "@/lib/router";
 import capIntelligence from "@/assets/grad-aurora-pink.jpg";
 import capAssistant from "@/assets/grad-aurora-mint.jpg";
 import capActions from "@/assets/grad-sunset.jpg";
@@ -12,21 +13,25 @@ import { BODY, GRID, GREY, LABEL, MARGIN, SECTION } from "./design";
 const capabilities = [
   {
     title: "Intelligence",
+    to: "/intelligence",
     text: "Reads across ledgers, claims, policies and documents, and reasons over the whole picture.",
     image: capIntelligence,
   },
   {
     title: "Assistant",
+    to: "/assistant",
     text: "Conversational financial intelligence for customers, employees and finance teams.",
     image: capAssistant,
   },
   {
     title: "Actions",
+    to: "/actions",
     text: "Prepared work, routed for human approval, executed in authorized workflows.",
     image: capActions,
   },
   {
     title: "Platform",
+    to: "/platform",
     text: "APIs, SDKs and integrations for building on the same understanding.",
     image: capPlatform,
   },
@@ -48,11 +53,13 @@ export default function Capabilities() {
       <div className="mt-16 grid gap-x-10 gap-y-16 md:mt-24 lg:grid-cols-2">
         {capabilities.map((cap) => (
           <Reveal key={cap.title}>
-            <img src={cap.image} alt={cap.title} loading="lazy" className="aspect-[3/2] w-full object-cover" />
-            <p className={`${BODY} mt-5`}>
-              {cap.title}{" "}
-              <span style={{ color: GREY }}>{cap.text}</span>
-            </p>
+            <Link to={cap.to} className="group block">
+              <img src={cap.image} alt={cap.title} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+              <p className={`${BODY} mt-5`}>
+                {cap.title} <span className="transition-colors group-hover:text-[#949494]">→</span>{" "}
+                <span style={{ color: GREY }}>{cap.text}</span>
+              </p>
+            </Link>
           </Reveal>
         ))}
       </div>
