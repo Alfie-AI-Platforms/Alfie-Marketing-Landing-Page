@@ -23,36 +23,36 @@ type Org = {
 
 const organizations: Org[] = [
   {
+    name: "Insurance",
+    text: "A workspace for the whole insurer.",
+    details:
+      "Claims, underwriting, policy, pricing and actuarial, finance and reporting in one place, above the systems an insurer already runs. Alfie reads across them and flags what needs a person: a claim paid against a different approval, a reserve that no longer matches the evidence, a renewal priced on stale information. Every finding arrives with its supporting documents attached, so decisions stay traceable and auditable.",
+    image: orgInsurance,
+    layout: "full",
+  },
+  {
+    name: "Enterprise Finance",
+    text: "The CFO office, above the ledger.",
+    details:
+      "Close, reconciliations, payables, receivables, treasury, planning and reporting across entities, currencies and systems. One core, with industry packs for manufacturing, mining, construction and more, so the work fits how each business actually runs. Alfie prepares journal entries, reviews and reports for human sign-off. It does not replace the ERP or the ledger. It makes the team above them faster and more certain.",
+    image: orgEnterprise,
+    layout: "offset",
+  },
+  {
+    name: "Government",
+    text: "Public money, accounted for in the open.",
+    details:
+      "Budget execution and procurement oversight, starting with municipalities. Alfie surfaces exception patterns with the evidence side by side: contracts awarded just under a tender threshold, duplicate payments, spending lines drifting off plan. It never draws conclusions about intent. People review, people decide, and the record shows why. Canadian data residency, in English and French.",
+    image: orgGovernment,
+    layout: "pair",
+    pairImage: pairNarrow,
+  },
+  {
     name: "Financial Institutions",
     text: "Financial intelligence infrastructure for the institutions building and delivering financial services.",
     details:
       "From fintechs and payment providers to banks, investment firms, and wealth managers, Alfie provides financial data processing, transaction categorization, reasoning, forecasting, and conversational intelligence through APIs and SDKs. It gives product and technology teams the intelligence layer to build smarter financial products without assembling complex data and modelling infrastructure from scratch.",
     image: orgFinancial,
-    layout: "full",
-  },
-  {
-    name: "Insurance",
-    text: "Better financial evidence. More informed decisions.",
-    details:
-      "Underwriting and claims processes depend on understanding complex financial information. Alfie analyzes statements, documents, and transaction histories, extracts relevant information, identifies patterns, and produces traceable findings with supporting evidence. This helps reduce manual review, improve consistency, and support more informed decisions while maintaining an auditable record.",
-    image: orgInsurance,
-    layout: "offset",
-  },
-  {
-    name: "Enterprise",
-    text: "Complex financial operations, easier to understand and act on.",
-    details:
-      "Finance teams operate across ledgers, banks, entities, and spreadsheets. Alfie connects financial information across these environments to support reconciliation, identify anomalies, answer questions in natural language, and prepare or initiate authorized workflows. It gives organizations a more connected view of their financial operations and helps teams move from analysis to action.",
-    image: orgEnterprise,
-    layout: "pair",
-    pairImage: pairNarrow,
-  },
-  {
-    name: "Government",
-    text: "Financial analysis at scale, with intelligent workflows.",
-    details:
-      "Government organizations manage complex financial information across departments, programs, and public services. Alfie helps review, classify, reconcile, and explain financial activity at scale, supporting analysis, reporting, and operational workflows. Its architecture can support deployment, data residency, access controls, and audit requirements appropriate to regulated public-sector environments.",
-    image: orgGovernment,
     layout: "full",
   },
 ];
@@ -108,7 +108,7 @@ export default function Organizations() {
           Organizations
         </h2>
         <p className={`${LEAD} mt-6 lg:col-span-3 lg:col-start-4 lg:mt-0`}>
-          Built for organizations that operate on financial complexity.
+          Three product lines on one core, for organizations that operate on financial complexity.
         </p>
       </div>
 

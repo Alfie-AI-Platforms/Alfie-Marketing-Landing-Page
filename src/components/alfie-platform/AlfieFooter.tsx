@@ -20,10 +20,10 @@ const footerCols: { title: string; links: { label: string; to?: string; href?: s
   {
     title: "Solutions",
     links: [
-      { label: "Financial Institutions", to: "/#organizations" },
       { label: "Insurance", to: "/#organizations" },
-      { label: "Enterprise", to: "/#organizations" },
+      { label: "Enterprise Finance", to: "/#organizations" },
       { label: "Government", to: "/#organizations" },
+      { label: "Financial Institutions", to: "/#organizations" },
     ],
   },
   {
@@ -62,7 +62,7 @@ export default function AlfieFooter() {
         <div>
           <img src={alfieLogo} alt="Alfie logo" className="h-14 w-auto" />
           <p className={`${META} mt-6 max-w-[240px]`} style={{ color: GREY }}>
-            Financial intelligence infrastructure for the organizations that handle money. Built by Renda.
+            The intelligence layer for financial systems. Built by Renda.
           </p>
         </div>
         {footerCols.map((col) => (

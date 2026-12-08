@@ -11,9 +11,9 @@ import { CAPTION, DISPLAY, GRID, GREY, LABEL, LEAD, MARGIN, META } from "./desig
    by the four-column metadata block. */
 
 const metadata: { label: string; value: string }[] = [
-  { label: "Built for", value: "Financial institutions, insurance, enterprise, government" },
-  { label: "Status", value: "In development" },
-  { label: "Deployment", value: "APIs and SDKs for regulated environments" },
+  { label: "Built for", value: "Insurers, enterprise finance teams, governments" },
+  { label: "Product lines", value: "Insurance, Enterprise Finance, Government" },
+  { label: "Works with", value: "The systems you already run" },
   { label: "By", value: "Renda" },
 ];
 
@@ -31,7 +31,7 @@ export default function Hero() {
         <div className={`${GRID} mt-10 md:mt-12`}>
           <p className={`${LABEL} lg:col-span-2`}>In development</p>
           <p className={`${LABEL} mt-2 lg:col-span-3 lg:col-start-3 lg:mt-0`}>
-            Intelligence, Assistant, Actions, Platform
+            Insurance, Enterprise Finance, Government
           </p>
         </div>
       </div>
@@ -43,7 +43,7 @@ export default function Hero() {
           className="aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[16/9]"
         />
         <p className={`${MARGIN} ${CAPTION} mt-4`} style={{ color: GREY }}>
-          Financial intelligence infrastructure
+          Insurance, enterprise finance, government
         </p>
       </Reveal>
 
@@ -53,11 +53,11 @@ export default function Hero() {
         </p>
         <div className="mt-6 lg:col-span-4 lg:col-start-3 lg:mt-0">
           <p className={LEAD}>
-            Alfie gives organizations the ability to understand financial information, reason across complex
-            financial context, and turn intelligence into action.
+            Alfie sits above the systems you already run, reads across them, and prepares the work: reconciliations,
+            reviews, reports and actions, each traceable to its evidence and approved by a person.
           </p>
           <p className={`${LEAD} mt-8`} style={{ color: GREY }}>
-            For financial institutions, fintechs, enterprises, and government.
+            Insurance and enterprise finance today. Government next.
           </p>
         </div>
       </div>

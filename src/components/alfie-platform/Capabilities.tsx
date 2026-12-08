@@ -12,22 +12,22 @@ import { BODY, GRID, GREY, LABEL, MARGIN, SECTION } from "./design";
 const capabilities = [
   {
     title: "Intelligence",
-    text: "Financial context, analysis, reasoning, forecasting and insights.",
+    text: "Reads across ledgers, claims, policies and documents, and reasons over the whole picture.",
     image: capIntelligence,
   },
   {
     title: "Assistant",
-    text: "Conversational financial intelligence for customers and employees.",
+    text: "Conversational financial intelligence for customers, employees and finance teams.",
     image: capAssistant,
   },
   {
     title: "Actions",
-    text: "Connect intelligence to authorized workflows and systems.",
+    text: "Prepared work, routed for human approval, executed in authorized workflows.",
     image: capActions,
   },
   {
     title: "Platform",
-    text: "APIs, SDKs, integrations and infrastructure for building with Alfie.",
+    text: "APIs, SDKs and integrations for building on the same understanding.",
     image: capPlatform,
   },
 ];
@@ -40,8 +40,8 @@ export default function Capabilities() {
           Capabilities
         </h2>
         <p className={`${BODY} mt-6 lg:col-span-3 lg:col-start-4 lg:mt-0`}>
-          One layer. Four ways to build with it. Intelligence for your products, infrastructure for your teams, and
-          every capability shares the same financial understanding underneath.
+          One layer. Four ways to build with it. The same core runs our insurance and enterprise finance workspaces,
+          and every capability shares the same financial understanding underneath.
         </p>
       </div>
 

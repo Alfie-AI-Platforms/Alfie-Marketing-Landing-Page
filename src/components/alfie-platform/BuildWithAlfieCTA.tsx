@@ -15,8 +15,9 @@ export default function BuildWithAlfieCTA() {
         <div className="mt-6 lg:col-span-3 lg:col-start-4 lg:mt-0">
           <Reveal>
             <p className={LEAD}>
-              APIs, SDKs and deployment models designed for regulated environments, with the controls, residency
-              options and audit trails financial teams are held to.
+              Workspaces for insurance and enterprise finance, government in development, and APIs and SDKs for teams
+              building on the same core. Deployment models designed for regulated environments, with the controls,
+              residency options and audit trails financial teams are held to.
             </p>
             <p className={`${BODY} mt-10`}>
               Tell us what you are building. We are working with a small group of organizations ahead of launch.

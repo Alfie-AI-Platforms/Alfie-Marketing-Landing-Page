@@ -19,12 +19,12 @@ const dataSteps = [
   {
     num: "03",
     title: "Reason",
-    text: "Context is combined into analysis, forecasting and explanations you can defend.",
+    text: "Context is combined into analysis, forecasting and explanations you can defend, with the evidence attached.",
   },
   {
     num: "04",
     title: "Act",
-    text: "Intelligence connects to authorized workflows with permissions and audit trails.",
+    text: "Prepared actions go to a person for approval, then execute in authorized workflows with a full audit trail.",
   },
 ];
 

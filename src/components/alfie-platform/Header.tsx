@@ -22,10 +22,10 @@ const menuGroups: { label: string; items: { label: string; to: string }[] }[] = 
   {
     label: "Solutions",
     items: [
-      { label: "Financial Institutions", to: "/#organizations" },
       { label: "Insurance", to: "/#organizations" },
-      { label: "Enterprise", to: "/#organizations" },
+      { label: "Enterprise Finance", to: "/#organizations" },
       { label: "Government", to: "/#organizations" },
+      { label: "Financial Institutions", to: "/#organizations" },
     ],
   },
   {
