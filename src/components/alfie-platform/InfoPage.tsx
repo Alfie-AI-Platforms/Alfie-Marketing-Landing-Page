@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Header from "./Header";
 import AlfieFooter from "./AlfieFooter";
-import { BODY, DISPLAY, GRID, GREY, INK, LABEL, LEAD, MARGIN } from "./design";
+import { BG, BODY, DISPLAY, GRID, GREY, INK, LABEL, LEAD, MARGIN } from "./design";
 
 /* Shared layout for the information pages (Trust, Developers, About,
    Contact, Privacy, Terms) in the same system as the home page:
@@ -21,7 +21,7 @@ export default function InfoPage({
   children: ReactNode;
 }) {
   return (
-    <main className="min-h-screen bg-white" style={{ fontFamily: FONT, color: INK }}>
+    <main className="min-h-screen" style={{ fontFamily: FONT, color: INK, backgroundColor: BG }}>
       <Header />
       <section className={`${MARGIN} pt-44 md:pt-[250px]`}>
         <h1 className={DISPLAY}>{title}</h1>

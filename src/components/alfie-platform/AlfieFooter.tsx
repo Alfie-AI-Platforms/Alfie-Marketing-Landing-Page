@@ -1,6 +1,6 @@
 import alfieLogo from "@/assets/alfie-logo.png";
 import { Link } from "@/lib/router";
-import { GREY, MARGIN, META } from "./design";
+import { GREY, GREY_SMALL, MARGIN, META } from "./design";
 
 /* Footer in the reference philosophy: same white ground, no top
    rule, a long stretch of white above it, the mark large in the
@@ -61,7 +61,7 @@ export default function AlfieFooter() {
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <img src={alfieLogo} alt="Alfie logo" className="h-14 w-auto" />
-          <p className={`${META} mt-6 max-w-[240px]`} style={{ color: GREY }}>
+          <p className={`${META} mt-6 max-w-[240px]`} style={{ color: GREY_SMALL }}>
             The intelligence layer for financial systems. Built by Renda.
           </p>
         </div>
@@ -78,16 +78,16 @@ export default function AlfieFooter() {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className={`${META} transition-colors hover:text-[#111111]`}
-                      style={{ color: GREY }}
+                      className={`${META} transition-colors hover:text-white`}
+                      style={{ color: GREY_SMALL }}
                     >
                       {link.label}
                     </a>
                   ) : (
                     <Link
                       to={link.to ?? "/"}
-                      className={`${META} transition-colors hover:text-[#111111]`}
-                      style={{ color: GREY }}
+                      className={`${META} transition-colors hover:text-white`}
+                      style={{ color: GREY_SMALL }}
                     >
                       {link.label}
                     </Link>
@@ -100,18 +100,18 @@ export default function AlfieFooter() {
       </div>
 
       <div className="mt-24 grid gap-x-10 gap-y-3 md:mt-32 lg:grid-cols-6">
-        <p className={`${META} lg:col-start-2`} style={{ color: GREY }}>
+        <p className={`${META} lg:col-start-2`} style={{ color: GREY_SMALL }}>
           © 2026 Alfie
         </p>
-        <p className={`${META} lg:col-span-2 lg:col-start-4`} style={{ color: GREY }}>
+        <p className={`${META} lg:col-span-2 lg:col-start-4`} style={{ color: GREY_SMALL }}>
           Currently in development. Coming soon.
         </p>
-        <p className={`${META} lg:col-start-6 lg:text-right`} style={{ color: GREY }}>
+        <p className={`${META} lg:col-start-6 lg:text-right`} style={{ color: GREY_SMALL }}>
           <a
             href="https://www.linkedin.com"
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-[#111111]"
+            className="transition-colors hover:text-white"
           >
             LinkedIn
           </a>

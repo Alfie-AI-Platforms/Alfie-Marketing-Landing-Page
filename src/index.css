@@ -141,7 +141,9 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply font-sans antialiased;
+    background-color: #000000;
+    color: #ffffff;
   }
 }
 

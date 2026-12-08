@@ -26,7 +26,7 @@ export default function Contact() {
               through{" "}
               <Link
                 to="/about"
-                className="underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#8A8A8A] hover:decoration-[#8A8A8A]"
+                className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#949494] hover:decoration-[#949494]"
               >
                 Renda
               </Link>

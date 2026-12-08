@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BODY, CAPTION, GREY, LABEL } from "./design";
+import { BODY, CAPTION, GREY, GREY_SMALL, LABEL } from "./design";
 
 /* Ask Alfie, presented quietly: a typed question on a hairline,
    the answer beneath it with a grey label. No card, no glow. */
@@ -49,9 +49,9 @@ export default function ChatDemo() {
       <p className={LABEL} style={{ color: GREY }}>
         Ask Alfie
       </p>
-      <p className={`${BODY} mt-6 min-h-[68px] border-b border-[#111111]/20 pb-5 md:min-h-[102px]`}>
+      <p className={`${BODY} mt-6 min-h-[68px] border-b border-white/20 pb-5 md:min-h-[102px]`}>
         {typed}
-        <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[3px] animate-pulse bg-[#111111]/60" />
+        <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[3px] animate-pulse bg-white/60" />
       </p>
       <div className={`mt-6 transition-opacity duration-700 ${showAnswer ? "opacity-100" : "opacity-0"}`}>
         <p className={LABEL} style={{ color: GREY }}>

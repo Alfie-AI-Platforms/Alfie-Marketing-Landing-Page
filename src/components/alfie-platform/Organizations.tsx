@@ -4,7 +4,7 @@ import orgInsurance from "@/assets/grad-aurora-pink.jpg";
 import orgEnterprise from "@/assets/grad-aurora-mint.jpg";
 import orgGovernment from "@/assets/grad-sunset.jpg";
 import pairNarrow from "@/assets/grad-hero.jpg";
-import { BODY, CAPTION, GRID, GREY, LABEL, LEAD, MARGIN, SECTION } from "./design";
+import { BODY, CAPTION, GRID, GREY, GREY_SMALL, LABEL, LEAD, MARGIN, SECTION } from "./design";
 
 /* Organizations as project story sections: small grey heading in
    the left column, lead line and body in the right half, then an

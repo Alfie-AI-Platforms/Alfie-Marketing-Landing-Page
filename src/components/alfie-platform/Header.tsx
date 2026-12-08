@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
+import alfieLogo from "@/assets/alfie-logo.png";
 import { Link } from "@/lib/router";
 import { GREY, LABEL, LEAD, MARGIN } from "./design";
 
-/* Header in the reference philosophy: no bar, no border, no shadow.
-   Three bare text items float on the page, aligned to the grid:
-   wordmark at the left margin, Menu at the third column, Talk to us
-   at the right margin. Black text stays legible over the light
-   gradient imagery, so no inversion is needed. All navigation
-   lives behind Menu, which opens a full-screen white overlay. */
+/* Header: the full written-out navigation with dropdowns, as
+   before. At the top of the page it floats bare on the dark
+   ground; as the user scrolls it compacts into a liquid glass
+   bar, translucent with backdrop blur, a hairline border and a
+   soft shadow, so it stands out over content and imagery.
+   Dropdown panels use the same glass. On small screens the
+   navigation collapses behind Menu, opening a frosted overlay. */
 
-const menuGroups: { label: string; items: { label: string; to: string }[] }[] = [
+interface NavItem {
+  label: string;
+  to: string;
+}
+
+const menus: { label: string; items: NavItem[] }[] = [
   {
     label: "Product",
     items: [
@@ -40,15 +47,62 @@ const menuGroups: { label: string; items: { label: string; to: string }[] }[] = 
   {
     label: "Company",
     items: [
-      { label: "Developers", to: "/developers" },
       { label: "About", to: "/about" },
       { label: "Contact", to: "/contact" },
     ],
   },
 ];
 
+const GLASS =
+  "border border-white/[0.14] bg-black/[0.38] shadow-[0_12px_44px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl backdrop-saturate-150";
+
+function Dropdown({ label, items }: { label: string; items: NavItem[] }) {
+  return (
+    <div className="group relative flex items-center">
+      <button
+        type="button"
+        className="flex items-center gap-1.5 py-2 text-[16px] text-white/90 transition-colors hover:text-white"
+        aria-haspopup="true"
+      >
+        {label}
+        <svg
+          width="10"
+          height="6"
+          viewBox="0 0 10 6"
+          fill="none"
+          aria-hidden="true"
+          className="opacity-60 transition-transform duration-300 group-hover:rotate-180"
+        >
+          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+        <div className={`min-w-60 rounded-2xl p-2 ${GLASS}`}>
+          {items.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className="block rounded-xl px-3 py-2 text-[15px] text-white/85 transition-colors hover:bg-white/[0.09] hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -63,31 +117,47 @@ export default function Header() {
     };
   }, [open]);
 
+  const compact = scrolled || open;
+
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 ${MARGIN}`}>
-        <div className="grid grid-cols-2 items-baseline pt-6 md:pt-10 lg:grid-cols-6 lg:gap-x-10">
-          <Link to="/" onClick={() => setOpen(false)} className={`${LABEL} justify-self-start`}>
+        <div
+          className={`flex items-center justify-between rounded-full transition-all duration-500 ease-out ${
+            compact ? `mt-3 px-5 py-2.5 md:mt-4 md:px-7 ${GLASS}` : "mt-5 border border-transparent px-0 py-2 md:mt-8"
+          }`}
+        >
+          <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-[19px] text-white">
+            <img src={alfieLogo} alt="Alfie logo" className="h-6 w-auto" />
             Alfie
           </Link>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            className={`${LABEL} hidden justify-self-start lg:col-start-3 lg:block`}
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-          <div className="flex items-baseline justify-end gap-8 lg:col-start-6">
+
+          <nav className="hidden items-center gap-7 lg:flex">
+            {menus.slice(0, 2).map((menu) => (
+              <Dropdown key={menu.label} label={menu.label} items={menu.items} />
+            ))}
+            <Link to="/developers" className="py-2 text-[16px] text-white/90 transition-colors hover:text-white">
+              Developers
+            </Link>
+            {menus.slice(2).map((menu) => (
+              <Dropdown key={menu.label} label={menu.label} items={menu.items} />
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-6">
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              className={`${LABEL} lg:hidden`}
+              className="py-2 text-[16px] text-white lg:hidden"
             >
               {open ? "Close" : "Menu"}
             </button>
-            <Link to="/contact" onClick={() => setOpen(false)} className={`${LABEL} hidden sm:block`}>
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="hidden rounded-full bg-white px-4 py-1.5 text-[14px] text-black transition-colors hover:bg-white/85 sm:block"
+            >
               Talk to us
             </Link>
           </div>
@@ -95,11 +165,11 @@ export default function Header() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 overflow-y-auto bg-white">
-          <div className={`${MARGIN} pb-16 pt-32 md:pt-44`}>
-            <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
-              {menuGroups.map((group, i) => (
-                <div key={group.label} className={i === 0 ? "lg:col-start-3" : ""}>
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-black/[0.72] backdrop-blur-2xl backdrop-saturate-150">
+          <div className={`${MARGIN} pb-16 pt-32 md:pt-40`}>
+            <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2">
+              {menus.map((group) => (
+                <div key={group.label}>
                   <p className={LABEL} style={{ color: GREY }}>
                     {group.label}
                   </p>
@@ -109,7 +179,7 @@ export default function Header() {
                         <Link
                           to={item.to}
                           onClick={() => setOpen(false)}
-                          className={`${LEAD} block transition-colors hover:text-[#8A8A8A]`}
+                          className={`${LEAD} block text-white transition-colors hover:text-[#949494]`}
                         >
                           {item.label}
                         </Link>
@@ -118,12 +188,26 @@ export default function Header() {
                   </ul>
                 </div>
               ))}
+              <div>
+                <p className={LABEL} style={{ color: GREY }}>
+                  Developers
+                </p>
+                <ul className="mt-5 space-y-2">
+                  <li>
+                    <Link
+                      to="/developers"
+                      onClick={() => setOpen(false)}
+                      className={`${LEAD} block text-white transition-colors hover:text-[#949494]`}
+                    >
+                      Documentation
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div className="mt-20 lg:grid lg:grid-cols-6 lg:gap-x-10">
-              <p className={`${LABEL} lg:col-start-3`} style={{ color: GREY }}>
-                Currently in development. Coming soon.
-              </p>
-            </div>
+            <p className={`${LABEL} mt-20`} style={{ color: GREY }}>
+              Currently in development. Coming soon.
+            </p>
           </div>
         </div>
       )}

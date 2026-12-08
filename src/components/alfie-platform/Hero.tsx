@@ -1,7 +1,7 @@
 import heroImage from "@/assets/grad-hero.jpg";
 import ChatDemo from "./ChatDemo";
 import { Reveal } from "./Reveal";
-import { CAPTION, DISPLAY, GRID, GREY, LABEL, LEAD, MARGIN, META } from "./design";
+import { CAPTION, DISPLAY, GRID, GREY, GREY_SMALL, LABEL, LEAD, MARGIN, META } from "./design";
 
 /* Hero in the reference philosophy: a long stretch of empty white,
    then the title in black with its second line in grey at the same
@@ -72,7 +72,7 @@ export default function Hero() {
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
           {metadata.map((item, i) => (
             <div key={item.label} className={i === 0 ? "lg:col-start-3" : ""}>
-              <p className={META} style={{ color: GREY }}>
+              <p className={META} style={{ color: GREY_SMALL }}>
                 {item.label}
               </p>
               <p className={`${META} mt-1`}>{item.value}</p>

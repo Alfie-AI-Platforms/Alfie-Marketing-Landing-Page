@@ -23,7 +23,7 @@ export default function BuildWithAlfieCTA() {
               Tell us what you are building. We are working with a small group of organizations ahead of launch.
             </p>
             <p className={`${BODY} mt-10`}>
-              <Link to="/contact" className="transition-colors hover:text-[#8A8A8A]">
+              <Link to="/contact" className="transition-colors hover:text-[#949494]">
                 Talk to us →
               </Link>
             </p>
