@@ -38,20 +38,25 @@ export function useRoute(): Route {
 export function Link({
   to,
   className,
+  style,
+  onClick: onClickProp,
   children,
 }: {
   to: string;
   className?: string;
+  style?: React.CSSProperties;
+  onClick?: () => void;
   children: ReactNode;
 }) {
   const [pathPart, hashPart] = to.split("#");
   const href = `${BASE}${pathPart || "/"}${hashPart ? `#${hashPart}` : ""}`;
   const onClick = (e: MouseEvent) => {
     e.preventDefault();
+    onClickProp?.();
     navigate(to);
   };
   return (
-    <a href={href} onClick={onClick} className={className}>
+    <a href={href} onClick={onClick} className={className} style={style}>
       {children}
     </a>
   );

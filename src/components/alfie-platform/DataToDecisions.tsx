@@ -1,6 +1,9 @@
 import { Reveal } from "./Reveal";
+import { BODY, GRID, GREY, LABEL, LEAD, MARGIN, SECTION } from "./design";
 
-/* ---------------- data to decisions ---------------- */
+/* A text section in the reference layout: small grey heading in the
+   left column, body in the right half, the left side left empty.
+   Steps are paragraphs, not cards. */
 
 const dataSteps = [
   {
@@ -27,27 +30,27 @@ const dataSteps = [
 
 export default function DataToDecisions() {
   return (
-    <section className="scroll-mt-20 border-t border-white/[0.07] py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <Reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
-            From raw financial data to defensible decisions.
-          </h2>
-        </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {dataSteps.map((step) => (
-            <div
-              key={step.title}
-              className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-6 transition-colors hover:border-white/[0.12] hover:bg-white/[0.05]"
-            >
-              <p className="text-[13px] font-medium tracking-wide text-[#00F6FF]">{step.num}</p>
-              <p className="mt-4 text-xl font-medium text-white">{step.title}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/90">{step.text}</p>
-            </div>
-          ))}
+    <section className={`${MARGIN} ${SECTION}`}>
+      <div className={GRID}>
+        <h2 className={`${LABEL} lg:col-span-2`} style={{ color: GREY }}>
+          From data to decisions
+        </h2>
+        <div className="mt-6 lg:col-span-3 lg:col-start-4 lg:mt-0">
+          <Reveal>
+            <p className={LEAD}>From raw financial data to defensible decisions.</p>
+          </Reveal>
+          <div className="mt-12 space-y-10 md:mt-16">
+            {dataSteps.map((step) => (
+              <Reveal key={step.title}>
+                <p className={BODY}>
+                  <span style={{ color: GREY }}>{step.num}</span> {step.title}
+                </p>
+                <p className={`${BODY} mt-2`}>{step.text}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

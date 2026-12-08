@@ -1,18 +1,18 @@
-import alfieLogo from "@/assets/alfie-logo.png";
+import { useEffect, useState } from "react";
 import { Link } from "@/lib/router";
+import { GREY, LABEL, LEAD, MARGIN } from "./design";
 
-/* ---------------- header ---------------- */
+/* Header in the reference philosophy: no bar, no border, no shadow.
+   Three bare text items float on the page, aligned to the grid:
+   wordmark at the left margin, Menu at the third column, Talk to us
+   at the right margin. Black text stays legible over the light
+   gradient imagery, so no inversion is needed. All navigation
+   lives behind Menu, which opens a full-screen white overlay. */
 
-interface NavItem {
-  label: string;
-  to: string;
-}
-
-const menus: { label: string; items: NavItem[] }[] = [
+const menuGroups: { label: string; items: { label: string; to: string }[] }[] = [
   {
     label: "Product",
     items: [
-      { label: "Overview", to: "/#capabilities" },
       { label: "Intelligence", to: "/#capabilities" },
       { label: "Assistant", to: "/#capabilities" },
       { label: "Actions", to: "/#capabilities" },
@@ -22,7 +22,6 @@ const menus: { label: string; items: NavItem[] }[] = [
   {
     label: "Solutions",
     items: [
-      { label: "Overview", to: "/#organizations" },
       { label: "Financial Institutions", to: "/#organizations" },
       { label: "Insurance", to: "/#organizations" },
       { label: "Enterprise", to: "/#organizations" },
@@ -41,70 +40,93 @@ const menus: { label: string; items: NavItem[] }[] = [
   {
     label: "Company",
     items: [
+      { label: "Developers", to: "/developers" },
       { label: "About", to: "/about" },
       { label: "Contact", to: "/contact" },
     ],
   },
 ];
 
-function Dropdown({ label, items }: { label: string; items: NavItem[] }) {
-  return (
-    <div className="group relative flex h-14 items-center">
-      <button
-        type="button"
-        className="flex items-center gap-1.5 transition-colors hover:text-white"
-        aria-haspopup="true"
-      >
-        {label}
-        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" className="opacity-70">
-          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      <div className="invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="min-w-56 rounded-xl border border-white/10 bg-[#0A0A0A] p-2 shadow-2xl">
-          {items.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              className="block rounded-lg px-3 py-2 text-[14px] text-white/85 transition-colors hover:bg-white/[0.06] hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#000000]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2 text-[17px] font-semibold tracking-tight text-white">
-          <img src={alfieLogo} alt="Alfie logo" className="h-6 w-auto" />
-          Alfie
-        </Link>
-        <nav className="flex items-center gap-6 text-[15px] text-white/90">
-          <div className="hidden items-center gap-6 lg:flex">
-            {menus.slice(0, 2).map((menu) => (
-              <Dropdown key={menu.label} label={menu.label} items={menu.items} />
-            ))}
-            <Link to="/developers" className="transition-colors hover:text-white">
-              Developers
-            </Link>
-            {menus.slice(2).map((menu) => (
-              <Dropdown key={menu.label} label={menu.label} items={menu.items} />
-            ))}
-          </div>
-          <Link
-            to="/contact"
-            className="rounded-full bg-white px-4 py-1.5 text-[13px] font-medium text-black transition-colors hover:bg-white/85"
-          >
-            Talk to us
+    <>
+      <header className={`fixed inset-x-0 top-0 z-50 ${MARGIN}`}>
+        <div className="grid grid-cols-2 items-baseline pt-6 md:pt-10 lg:grid-cols-6 lg:gap-x-10">
+          <Link to="/" onClick={() => setOpen(false)} className={`${LABEL} justify-self-start`}>
+            Alfie
           </Link>
-        </nav>
-      </div>
-    </header>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className={`${LABEL} hidden justify-self-start lg:col-start-3 lg:block`}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+          <div className="flex items-baseline justify-end gap-8 lg:col-start-6">
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              className={`${LABEL} lg:hidden`}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+            <Link to="/contact" onClick={() => setOpen(false)} className={`${LABEL} hidden sm:block`}>
+              Talk to us
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {open && (
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-white">
+          <div className={`${MARGIN} pb-16 pt-32 md:pt-44`}>
+            <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
+              {menuGroups.map((group, i) => (
+                <div key={group.label} className={i === 0 ? "lg:col-start-3" : ""}>
+                  <p className={LABEL} style={{ color: GREY }}>
+                    {group.label}
+                  </p>
+                  <ul className="mt-5 space-y-2">
+                    {group.items.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setOpen(false)}
+                          className={`${LEAD} block transition-colors hover:text-[#8A8A8A]`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-20 lg:grid lg:grid-cols-6 lg:gap-x-10">
+              <p className={`${LABEL} lg:col-start-3`} style={{ color: GREY }}>
+                Currently in development. Coming soon.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

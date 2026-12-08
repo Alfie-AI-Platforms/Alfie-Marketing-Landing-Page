@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { BODY, CAPTION, GREY, LABEL } from "./design";
 
-/* ---------------- chat bar demo ---------------- */
+/* Ask Alfie, presented quietly: a typed question on a hairline,
+   the answer beneath it with a grey label. No card, no glow. */
 
 const demoScript: { q: string; a: string }[] = [
   {
@@ -9,7 +11,7 @@ const demoScript: { q: string; a: string }[] = [
   },
   {
     q: "What is our estimated corporate tax exposure this quarter?",
-    a: "Estimated $1.84M across three jurisdictions, up 7% on last quarter — driven by deferred revenue recognized in September.",
+    a: "Estimated $1.84M across three jurisdictions, up 7% on last quarter, driven by deferred revenue recognized in September.",
   },
   {
     q: "Summarize the audit trail for vendor payments over $100k.",
@@ -21,7 +23,6 @@ export default function ChatDemo() {
   const [step, setStep] = useState(0);
   const [typed, setTyped] = useState("");
   const [showAnswer, setShowAnswer] = useState(false);
-  const [focused, setFocused] = useState(false);
 
   useEffect(() => {
     const question = demoScript[step].q;
@@ -44,29 +45,23 @@ export default function ChatDemo() {
   }, [step]);
 
   return (
-    <div className="w-full max-w-2xl text-left">
-      <div
-        onMouseEnter={() => setFocused(true)}
-        onMouseLeave={() => setFocused(false)}
-        className={`flex items-center gap-3 rounded-2xl border bg-white/[0.04] px-5 py-4 transition-all duration-500 ${
-          focused ? "border-white/25 shadow-[0_0_40px_-12px_rgba(255,255,255,0.35)]" : "border-white/10"
-        } ${step === 2 ? "justify-end" : ""}`}
-      >
-        <span className="text-[15px] leading-relaxed text-[#E0E0E0]">
-          {typed}
-          <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-pulse bg-white/70" />
-        </span>
+    <div>
+      <p className={LABEL} style={{ color: GREY }}>
+        Ask Alfie
+      </p>
+      <p className={`${BODY} mt-6 min-h-[68px] border-b border-[#111111]/20 pb-5 md:min-h-[102px]`}>
+        {typed}
+        <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[3px] animate-pulse bg-[#111111]/60" />
+      </p>
+      <div className={`mt-6 transition-opacity duration-700 ${showAnswer ? "opacity-100" : "opacity-0"}`}>
+        <p className={LABEL} style={{ color: GREY }}>
+          Alfie
+        </p>
+        <p className={`${BODY} mt-3`}>{demoScript[step].a}</p>
       </div>
-      <div
-        className={`mt-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-5 py-4 transition-all duration-700 ${
-          showAnswer ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
-      >
-        <p className="text-[13px] font-medium tracking-wide text-[#00F6FF]">Alfie</p>
-        <p className="mt-2 text-[15px] leading-relaxed text-white/90">{demoScript[step].a}</p>
-      </div>
-      <p className="mt-3 text-[13px] text-white/90">Coming soon.</p>
+      <p className={`${CAPTION} mt-8`} style={{ color: GREY }}>
+        Coming soon.
+      </p>
     </div>
   );
 }
-

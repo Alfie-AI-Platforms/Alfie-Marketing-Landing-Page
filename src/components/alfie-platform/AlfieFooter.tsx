@@ -1,7 +1,11 @@
 import alfieLogo from "@/assets/alfie-logo.png";
 import { Link } from "@/lib/router";
+import { GREY, MARGIN, META } from "./design";
 
-/* ---------------- footer ---------------- */
+/* Footer in the reference philosophy: same white ground, no top
+   rule, a long stretch of white above it, the mark large in the
+   left column and link columns on the grid. Headings and links are
+   the same grey at the same size; nothing is darker or bolder. */
 
 const footerCols: { title: string; links: { label: string; to?: string; href?: string }[] }[] = [
   {
@@ -53,31 +57,38 @@ const footerCols: { title: string; links: { label: string; to?: string; href?: s
 
 export default function AlfieFooter() {
   return (
-    <footer className="border-t border-white/[0.07] py-14">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-3 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr]">
+    <footer className={`${MARGIN} mt-40 pb-10 md:mt-[250px]`}>
+      <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
         <div>
-          <img src={alfieLogo} alt="Alfie logo" className="h-9 w-auto" />
-          <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/90">
-            Alfie: financial intelligence infrastructure for the organizations that handle money. Built by Renda.
+          <img src={alfieLogo} alt="Alfie logo" className="h-14 w-auto" />
+          <p className={`${META} mt-6 max-w-[240px]`} style={{ color: GREY }}>
+            Financial intelligence infrastructure for the organizations that handle money. Built by Renda.
           </p>
         </div>
         {footerCols.map((col) => (
           <div key={col.title}>
-            <p className="text-[14px] font-medium text-white">{col.title}</p>
-            <ul className="mt-4 space-y-3">
+            <p className={META} style={{ color: GREY }}>
+              {col.title}
+            </p>
+            <ul className="mt-2">
               {col.links.map((link) => (
-                <li key={link.label}>
+                <li key={link.label} className="leading-[27px]">
                   {link.href ? (
                     <a
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[14px] text-white/90 transition-colors hover:text-white"
+                      className={`${META} transition-colors hover:text-[#111111]`}
+                      style={{ color: GREY }}
                     >
                       {link.label}
                     </a>
                   ) : (
-                    <Link to={link.to ?? "/"} className="text-[14px] text-white/90 transition-colors hover:text-white">
+                    <Link
+                      to={link.to ?? "/"}
+                      className={`${META} transition-colors hover:text-[#111111]`}
+                      style={{ color: GREY }}
+                    >
                       {link.label}
                     </Link>
                   )}
@@ -87,14 +98,24 @@ export default function AlfieFooter() {
           </div>
         ))}
       </div>
-      <div className="mx-auto mt-12 max-w-7xl px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6">
-          <p className="text-[13px] text-white/90">© 2026 Alfie. All rights reserved.</p>
-          <p className="flex items-center gap-2 text-[13px] text-white/90">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00F6FF]" />
-            Currently in development. Coming soon.
-          </p>
-        </div>
+
+      <div className="mt-24 grid gap-x-10 gap-y-3 md:mt-32 lg:grid-cols-6">
+        <p className={`${META} lg:col-start-2`} style={{ color: GREY }}>
+          © 2026 Alfie
+        </p>
+        <p className={`${META} lg:col-span-2 lg:col-start-4`} style={{ color: GREY }}>
+          Currently in development. Coming soon.
+        </p>
+        <p className={`${META} lg:col-start-6 lg:text-right`} style={{ color: GREY }}>
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-[#111111]"
+          >
+            LinkedIn
+          </a>
+        </p>
       </div>
     </footer>
   );

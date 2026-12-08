@@ -24,7 +24,7 @@ export default function Privacy() {
       <InfoSection id="questions" title="Questions">
         <p>
           For any question about privacy and Alfie:{" "}
-          <Link to="/contact" className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          <Link to="/contact" className="underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#8A8A8A] hover:decoration-[#8A8A8A]">
             talk to us
           </Link>
           .

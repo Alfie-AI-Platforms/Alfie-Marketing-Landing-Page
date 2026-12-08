@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useInView } from "@/hooks/use-in-view";
 
-/* ---------------- hooks ---------------- */
+/* Quiet fade as content enters the viewport. No movement,
+   no parallax, in keeping with the page philosophy. */
 
 export function Reveal({
   children,
@@ -17,12 +18,9 @@ export function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-[900ms] ease-out ${
-        inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-      } ${className}`}
+      className={`transition-opacity duration-[900ms] ease-out ${inView ? "opacity-100" : "opacity-0"} ${className}`}
     >
       {children}
     </div>
   );
 }
-

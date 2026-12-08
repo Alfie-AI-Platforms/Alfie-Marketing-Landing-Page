@@ -1,137 +1,133 @@
-import { useCallback, useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
-import { useInView } from "@/hooks/use-in-view";
 import orgFinancial from "@/assets/grad-soft.jpg";
 import orgInsurance from "@/assets/grad-aurora-pink.jpg";
 import orgEnterprise from "@/assets/grad-aurora-mint.jpg";
 import orgGovernment from "@/assets/grad-sunset.jpg";
+import pairNarrow from "@/assets/grad-hero.jpg";
+import { BODY, CAPTION, GRID, GREY, LABEL, LEAD, MARGIN, SECTION } from "./design";
 
-/* ---------------- organizations showcase ---------------- */
+/* Organizations as project story sections: small grey heading in
+   the left column, lead line and body in the right half, then an
+   image in one of the grid patterns (full inset width, right-offset,
+   asymmetric pair), caption quiet beneath. Everything visible,
+   nothing hidden behind hover or expansion. */
 
-const organizations = [
+type Org = {
+  name: string;
+  text: string;
+  details: string;
+  image: string;
+  layout: "full" | "offset" | "pair";
+  pairImage?: string;
+};
+
+const organizations: Org[] = [
   {
     name: "Financial Institutions",
     text: "Financial intelligence infrastructure for the institutions building and delivering financial services.",
-    details: "From fintechs and payment providers to banks, investment firms, and wealth managers, Alfie provides financial data processing, transaction categorization, reasoning, forecasting, and conversational intelligence through APIs and SDKs. It gives product and technology teams the intelligence layer to build smarter financial products without assembling complex data and modelling infrastructure from scratch.",
+    details:
+      "From fintechs and payment providers to banks, investment firms, and wealth managers, Alfie provides financial data processing, transaction categorization, reasoning, forecasting, and conversational intelligence through APIs and SDKs. It gives product and technology teams the intelligence layer to build smarter financial products without assembling complex data and modelling infrastructure from scratch.",
     image: orgFinancial,
+    layout: "full",
   },
   {
     name: "Insurance",
     text: "Better financial evidence. More informed decisions.",
-    details: "Underwriting and claims processes depend on understanding complex financial information. Alfie analyzes statements, documents, and transaction histories, extracts relevant information, identifies patterns, and produces traceable findings with supporting evidence. This helps reduce manual review, improve consistency, and support more informed decisions while maintaining an auditable record.",
+    details:
+      "Underwriting and claims processes depend on understanding complex financial information. Alfie analyzes statements, documents, and transaction histories, extracts relevant information, identifies patterns, and produces traceable findings with supporting evidence. This helps reduce manual review, improve consistency, and support more informed decisions while maintaining an auditable record.",
     image: orgInsurance,
-    flip: true,
+    layout: "offset",
   },
   {
     name: "Enterprise",
     text: "Complex financial operations, easier to understand and act on.",
-    details: "Finance teams operate across ledgers, banks, entities, and spreadsheets. Alfie connects financial information across these environments to support reconciliation, identify anomalies, answer questions in natural language, and prepare or initiate authorized workflows. It gives organizations a more connected view of their financial operations and helps teams move from analysis to action.",
+    details:
+      "Finance teams operate across ledgers, banks, entities, and spreadsheets. Alfie connects financial information across these environments to support reconciliation, identify anomalies, answer questions in natural language, and prepare or initiate authorized workflows. It gives organizations a more connected view of their financial operations and helps teams move from analysis to action.",
     image: orgEnterprise,
-    flip: true,
+    layout: "pair",
+    pairImage: pairNarrow,
   },
   {
     name: "Government",
     text: "Financial analysis at scale, with intelligent workflows.",
-    details: "Government organizations manage complex financial information across departments, programs, and public services. Alfie helps review, classify, reconcile, and explain financial activity at scale, supporting analysis, reporting, and operational workflows. Its architecture can support deployment, data residency, access controls, and audit requirements appropriate to regulated public-sector environments.",
+    details:
+      "Government organizations manage complex financial information across departments, programs, and public services. Alfie helps review, classify, reconcile, and explain financial activity at scale, supporting analysis, reporting, and operational workflows. Its architecture can support deployment, data residency, access controls, and audit requirements appropriate to regulated public-sector environments.",
     image: orgGovernment,
-    flip: true,
+    layout: "full",
   },
 ];
 
-export default function Organizations() {
-  const { ref, inView } = useInView<HTMLDivElement>(0.25);
-  const [hovered, setHovered] = useState(0);
-  const [expanded, setExpanded] = useState<number | null>(null);
-
-  const close = useCallback(() => setExpanded(null), []);
-
-  useEffect(() => {
-    if (expanded === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [expanded, close]);
-
-  return (
-    <section id="organizations" className="scroll-mt-20 border-t border-white/[0.07] py-24 md:py-32">
-      <div ref={ref} className="mx-auto max-w-7xl px-6">
-        <div className="overflow-hidden">
-          <h2
-            className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white transition-all duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] md:text-4xl"
-            style={{
-              transform: inView ? "translateX(0)" : "translateX(-8%)",
-              opacity: inView ? 1 : 0,
-              clipPath: inView ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
-            }}
-          >
-            Built for organizations that operate on financial complexity.
-          </h2>
-        </div>
-        <Reveal delay={200}>
-          <p className="mt-5 max-w-xl text-lg text-white/90">
-            Select an organization to see how the intelligence layer applies.
+function OrgImage({ org }: { org: Org }) {
+  if (org.layout === "offset") {
+    return (
+      <div className={`${GRID} mt-14 md:mt-20`}>
+        <Reveal className="lg:col-span-4 lg:col-start-3">
+          <img src={org.image} alt={org.name} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+          <p className={`${CAPTION} mt-4`} style={{ color: GREY }}>
+            Alfie for {org.name.toLowerCase()}
           </p>
         </Reveal>
-
-        {expanded === null ? (
-          <div className="mt-14 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
-            <div className="border-t border-white/[0.07]">
-              {organizations.map((org, i) => (
-                <button
-                  key={org.name}
-                  type="button"
-                  onMouseEnter={() => setHovered(i)}
-                  onFocus={() => setHovered(i)}
-                  onClick={() => setExpanded(i)}
-                  className={`flex w-full items-center justify-between border-b border-white/[0.07] py-6 text-left transition-colors ${
-                    hovered === i ? "text-white" : "text-white/90"
-                  }`}
-                >
-                  <span className="text-xl font-medium md:text-2xl">{org.name}</span>
-                  <span className="text-[13px] text-white/90">0{i + 1}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="alfie-image-frame relative h-[300px] overflow-hidden rounded-2xl md:h-[440px]">
-              {organizations.map((org, i) => (
-                <div
-                  key={org.name}
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    hovered === i ? "opacity-100" : "opacity-0"
-                  }`}
-                  aria-hidden={hovered !== i}
-                >
-                  <img src={org.image} alt={org.name} className={`h-full w-full object-cover ${org.flip ? "-scale-x-100" : ""}`} loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/90 to-transparent" />
-                  <p className="absolute bottom-7 left-7 right-7 text-lg leading-relaxed text-primary-foreground/90">
-                    {org.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div
-            className="mt-14 cursor-pointer animate-in fade-in duration-500"
-            onClick={close}
-            role="presentation"
-          >
-            <h3 className="text-2xl font-semibold text-white md:text-4xl">{organizations[expanded].name}</h3>
-            <div className="alfie-image-frame relative mt-8 overflow-hidden rounded-2xl">
-              <img
-                src={organizations[expanded].image}
-                alt={organizations[expanded].name}
-                className={`h-[320px] w-full object-cover md:h-[560px] ${organizations[expanded].flip ? "-scale-x-100" : ""}`}
-              />
-            </div>
-            <p className="mt-8 max-w-3xl text-lg leading-relaxed text-primary-foreground/90">{organizations[expanded].details}</p>
-          </div>
-        )}
       </div>
-    </section>
+    );
+  }
+  if (org.layout === "pair") {
+    return (
+      <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-6">
+        <Reveal className="lg:col-span-4">
+          <img src={org.image} alt={org.name} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+          <p className={`${CAPTION} mt-4`} style={{ color: GREY }}>
+            Alfie for {org.name.toLowerCase()}
+          </p>
+        </Reveal>
+        <Reveal className="lg:col-span-2">
+          <img
+            src={org.pairImage}
+            alt=""
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover lg:aspect-auto lg:h-full"
+          />
+        </Reveal>
+      </div>
+    );
+  }
+  return (
+    <Reveal className="mt-14 md:mt-20">
+      <img src={org.image} alt={org.name} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[16/9]" />
+      <p className={`${CAPTION} mt-4`} style={{ color: GREY }}>
+        Alfie for {org.name.toLowerCase()}
+      </p>
+    </Reveal>
   );
 }
 
+export default function Organizations() {
+  return (
+    <section id="organizations" className={`${MARGIN} ${SECTION} scroll-mt-24`}>
+      <div className={GRID}>
+        <h2 className={`${LABEL} lg:col-span-2`} style={{ color: GREY }}>
+          Organizations
+        </h2>
+        <p className={`${LEAD} mt-6 lg:col-span-3 lg:col-start-4 lg:mt-0`}>
+          Built for organizations that operate on financial complexity.
+        </p>
+      </div>
+
+      {organizations.map((org) => (
+        <div key={org.name} className="mt-24 md:mt-36">
+          <div className={GRID}>
+            <h3 className={`${LABEL} lg:col-span-2`} style={{ color: GREY }}>
+              {org.name}
+            </h3>
+            <div className="mt-6 lg:col-span-3 lg:col-start-4 lg:mt-0">
+              <Reveal>
+                <p className={LEAD}>{org.text}</p>
+                <p className={`${BODY} mt-8`}>{org.details}</p>
+              </Reveal>
+            </div>
+          </div>
+          <OrgImage org={org} />
+        </div>
+      ))}
+    </section>
+  );
+}
