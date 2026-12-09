@@ -7,6 +7,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import Sample1 from "./pages/Sample1";
 import { ActionsPage, AssistantPage, IntelligencePage, PlatformPage } from "./pages/ProductPages";
 import {
   EnterpriseFinancePage,
@@ -48,6 +49,8 @@ export default function App() {
       return <Privacy />;
     case "/terms":
       return <Terms />;
+    case "/sample-1":
+      return <Sample1 />;
     case "/intelligence":
       return <IntelligencePage />;
     case "/assistant":
