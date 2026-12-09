@@ -26,7 +26,9 @@ import codeDark from "@/assets/photos/code-dark.jpg";
    table, and a long quiet footer with the CTA as its top row.
    Background stays our black. */
 
-const SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif";
+/* Display type uses the main home page font, Inter at regular
+   weight, hierarchy by size and colour alone. */
+const SERIF = "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 const SANS = "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 const INK = "#FAFAF8";
 const GREY = "#9A9A94";
@@ -445,7 +447,7 @@ export default function Sample1() {
         <div className="grid gap-12 lg:grid-cols-[55%_45%]">
           <Reveal>
             <h1
-              className="text-[clamp(52px,5.8vw,112px)] leading-[1.03] tracking-[-0.01em]"
+              className="text-[clamp(48px,5vw,100px)] leading-[1.04] tracking-[-0.02em]"
               style={{ fontFamily: SERIF, color: INK }}
             >
               The Intelligence
