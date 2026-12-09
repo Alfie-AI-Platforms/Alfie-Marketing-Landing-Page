@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@/lib/router";
 import { Reveal } from "@/components/alfie-platform/Reveal";
+import Header from "@/components/alfie-platform/Header";
+import AlfieFooter from "@/components/alfie-platform/AlfieFooter";
 import gradHero from "@/assets/grad-hero.jpg";
 import gradAuroraPink from "@/assets/grad-aurora-pink.jpg";
 import gradAuroraMint from "@/assets/grad-aurora-mint.jpg";
@@ -34,160 +36,6 @@ const INK = "#FAFAF8";
 const GREY = "#9A9A94";
 const HAIRLINE = "#2E2E2C";
 const GUTTER = "px-5 md:px-10 xl:px-32";
-
-const nav: { label: string; items: { label: string; to: string }[] }[] = [
-  {
-    label: "Product",
-    items: [
-      { label: "Intelligence", to: "/intelligence" },
-      { label: "Assistant", to: "/assistant" },
-      { label: "Actions", to: "/actions" },
-      { label: "Platform", to: "/platform" },
-    ],
-  },
-  {
-    label: "Solutions",
-    items: [
-      { label: "Insurance", to: "/insurance" },
-      { label: "Enterprise Finance", to: "/enterprise-finance" },
-      { label: "Government", to: "/government" },
-      { label: "Financial Institutions", to: "/financial-institutions" },
-    ],
-  },
-  { label: "Developers", items: [{ label: "Documentation", to: "/developers" }] },
-  {
-    label: "Trust",
-    items: [
-      { label: "Trust overview", to: "/trust" },
-      { label: "Security", to: "/trust#security" },
-      { label: "Compliance", to: "/trust#compliance" },
-      { label: "Responsible AI", to: "/trust#responsible-ai" },
-    ],
-  },
-  {
-    label: "Company",
-    items: [
-      { label: "About", to: "/about" },
-      { label: "Contact", to: "/contact" },
-      { label: "Sample 1", to: "/sample-1" },
-    ],
-  },
-];
-
-function SampleHeader() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return (
-    <>
-      <header
-        className="fixed inset-x-0 top-0 z-50 transition-all duration-500"
-        style={{
-          backgroundColor: scrolled || open ? "rgba(0,0,0,0.72)" : "transparent",
-          backdropFilter: scrolled || open ? "blur(16px) saturate(150%)" : "none",
-          WebkitBackdropFilter: scrolled || open ? "blur(16px) saturate(150%)" : "none",
-        }}
-      >
-        <div className="flex h-[68px] items-center justify-between px-5 md:px-10">
-          <Link to="/" className="text-[29px] leading-none" style={{ fontFamily: SERIF, color: INK }}>
-            Alfie
-          </Link>
-          <nav className="hidden items-center gap-10 lg:flex">
-            {nav.map((menu) => (
-              <div key={menu.label} className="group relative flex items-center">
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 py-2 text-[15px] font-medium"
-                  style={{ color: INK }}
-                  aria-haspopup="true"
-                >
-                  {menu.label}
-                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" className="opacity-60">
-                    <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                </button>
-                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <div
-                    className="min-w-56 rounded-lg p-2"
-                    style={{ backgroundColor: "#111110", border: `1px solid ${HAIRLINE}` }}
-                  >
-                    {menu.items.map((item) => (
-                      <Link
-                        key={item.label}
-                        to={item.to}
-                        className="block rounded-md px-3 py-2 text-[15px] transition-colors hover:bg-white/[0.06]"
-                        style={{ color: INK }}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="py-2 text-[15px] font-medium lg:hidden"
-              style={{ color: INK }}
-              aria-expanded={open}
-            >
-              {open ? "Close" : "Menu"}
-            </button>
-            <Link
-              to="/contact"
-              className="hidden h-9 items-center rounded-md px-4 text-[14px] font-medium sm:flex"
-              style={{ border: `1px solid ${HAIRLINE}`, color: INK }}
-            >
-              Contact
-            </Link>
-            <Link
-              to="/contact"
-              className="flex h-9 items-center rounded-md px-4 text-[14px] font-medium"
-              style={{ backgroundColor: INK, color: "#000000" }}
-            >
-              Talk to us
-            </Link>
-          </div>
-        </div>
-      </header>
-      {open && (
-        <div className="fixed inset-0 z-40 overflow-y-auto pt-24" style={{ backgroundColor: "rgba(0,0,0,0.92)", backdropFilter: "blur(20px)" }}>
-          <div className="px-5 pb-16 md:px-10">
-            {nav.map((group) => (
-              <div key={group.label} className="py-6" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
-                <p className="text-[13px] font-medium" style={{ color: GREY }}>
-                  {group.label}
-                </p>
-                <ul className="mt-4 space-y-2">
-                  {group.items.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        to={item.to}
-                        onClick={() => setOpen(false)}
-                        className="block text-[34px] leading-tight"
-                        style={{ fontFamily: SERIF, color: INK }}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
 
 /* The product visual as artifact: a workspace mock inset on a
    desaturated textured ground, cropped by the panel. */
@@ -398,49 +246,10 @@ const trustItems = [
   "Access controls by role and threshold",
 ];
 
-const footerCols: { title: string; links: { label: string; to: string }[] }[] = [
-  {
-    title: "Product",
-    links: [
-      { label: "Intelligence", to: "/intelligence" },
-      { label: "Assistant", to: "/assistant" },
-      { label: "Actions", to: "/actions" },
-      { label: "Platform", to: "/platform" },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      { label: "Insurance", to: "/insurance" },
-      { label: "Enterprise Finance", to: "/enterprise-finance" },
-      { label: "Government", to: "/government" },
-      { label: "Financial Institutions", to: "/financial-institutions" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", to: "/about" },
-      { label: "Contact", to: "/contact" },
-      { label: "Sample 1", to: "/sample-1" },
-    ],
-  },
-  {
-    title: "Trust and Legal",
-    links: [
-      { label: "Security", to: "/trust#security" },
-      { label: "Compliance", to: "/trust#compliance" },
-      { label: "Responsible AI", to: "/trust#responsible-ai" },
-      { label: "Privacy", to: "/privacy" },
-      { label: "Terms", to: "/terms" },
-    ],
-  },
-];
-
 export default function Sample1() {
   return (
     <main className="min-h-screen" style={{ fontFamily: SANS, backgroundColor: "#000000", color: INK }}>
-      <SampleHeader />
+      <Header />
 
       {/* Hero: asymmetric, serif headline left, subcopy right */}
       <section className={`${GUTTER} pt-36 md:pt-44`}>
@@ -663,50 +472,7 @@ export default function Sample1() {
         </div>
       </section>
 
-      {/* Footer with CTA as its top row */}
-      <footer className={`${GUTTER} pt-24`}>
-        <div className="flex flex-wrap items-start justify-between gap-10 pb-20">
-          <h2 className="max-w-[560px] text-[40px] leading-[1.15] md:text-[44px]" style={{ fontFamily: SERIF, color: INK }}>
-            Build on the Intelligence Layer for Financial Systems
-          </h2>
-          <Link
-            to="/contact"
-            className="inline-flex h-12 items-center rounded-md px-6 text-[16px] font-medium"
-            style={{ backgroundColor: INK, color: "#000000" }}
-          >
-            Talk to us
-          </Link>
-        </div>
-        <div className="grid gap-12 py-16 lg:grid-cols-[38%_62%]" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
-          <div className="flex flex-col justify-between gap-16">
-            <p className="text-[52px] leading-none" style={{ fontFamily: SERIF, color: INK }}>
-              A
-            </p>
-            <p className="text-[14px]" style={{ color: GREY }}>
-              © 2026 Alfie. Built by Renda. Currently in development.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-x-10 gap-y-12 md:grid-cols-4">
-            {footerCols.map((col) => (
-              <div key={col.title}>
-                <p className="text-[16px] font-medium" style={{ color: INK }}>
-                  {col.title}
-                </p>
-                <ul className="mt-4">
-                  {col.links.map((link) => (
-                    <li key={link.label} className="leading-[32px]">
-                      <Link to={link.to} className="group text-[15px] transition-colors hover:text-white" style={{ color: GREY }}>
-                        {link.label}
-                        <span className="opacity-0 transition-opacity group-hover:opacity-100"> →</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <AlfieFooter />
     </main>
   );
 }
