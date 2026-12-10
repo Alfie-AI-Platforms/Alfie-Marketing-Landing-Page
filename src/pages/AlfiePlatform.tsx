@@ -182,7 +182,7 @@ function CapabilityAccordion() {
           <h2 className="text-[38px] font-medium leading-[1.12] md:text-[44px]" style={{ color: INK }}>
             One Platform for
             <br />
-            Financial Work
+            <span style={{ color: "#949494" }}>Financial Work</span>
           </h2>
           <div className="mt-12" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             {capabilities.map((cap, i) => (
@@ -263,13 +263,13 @@ export default function AlfiePlatform() {
               <br />
               Layer for
               <br />
-              Financial Systems
+              <span style={{ color: "#949494" }}>Financial Systems</span>
             </h1>
           </Reveal>
           <Reveal className="lg:pt-40">
             <p className="max-w-[500px] text-[19px] leading-[1.4]" style={{ color: INK }}>
-              Alfie sits above the systems you already run, reads across them, and prepares the work. Insurance and
-              enterprise finance today. Government next.
+              Alfie sits above the systems you already run, reads across them, and prepares the work.{" "}
+              <span style={{ color: "#949494" }}>Insurance and enterprise finance today. Government next.</span>
             </p>
             <Link
               to="/contact"
@@ -295,7 +295,7 @@ export default function AlfiePlatform() {
             className="mx-auto max-w-[900px] text-center text-[clamp(38px,3.4vw,64px)] leading-[1.12]"
             style={{ fontFamily: DISPLAY, color: INK }}
           >
-            Built for the Industries That Run on Financial Complexity
+            Built for the Industries <span style={{ color: "#949494" }}>That Run on Financial Complexity</span>
           </h2>
         </Reveal>
         <div className="mx-auto mt-20 grid max-w-[1250px] grid-cols-2 gap-x-16 gap-y-14 md:grid-cols-3">
@@ -314,7 +314,7 @@ export default function AlfiePlatform() {
             className="text-center text-[clamp(38px,3.4vw,64px)] leading-[1.12]"
             style={{ fontFamily: DISPLAY, color: INK }}
           >
-            One Platform, Four Product Lines
+            One Platform, <span style={{ color: "#949494" }}>Four Product Lines</span>
           </h2>
           <p className="mx-auto mt-6 max-w-[640px] text-center text-[18px] leading-[1.45]" style={{ color: GREY }}>
             Four ways in, one core, for organizations that operate on financial complexity.
@@ -334,7 +334,7 @@ export default function AlfiePlatform() {
                   <h3 className="max-w-[420px] text-[40px] leading-[1.12]" style={{ fontFamily: DISPLAY, color: "#FFFFFF" }}>
                     {card.title}
                   </h3>
-                  <p className="mt-5 max-w-[520px] text-[17px] leading-[1.5] text-white/85">{card.text}</p>
+                  <p className="mt-5 max-w-[520px] text-[17px] leading-[1.5] text-white/70">{card.text}</p>
                   <span
                     className="mt-8 inline-flex h-12 w-fit items-center rounded-md px-5 text-[15px] font-medium text-white transition-colors group-hover:bg-white group-hover:text-black"
                     style={{ border: "1px solid rgba(255,255,255,0.7)" }}
@@ -368,7 +368,7 @@ export default function AlfiePlatform() {
             In development
           </span>
           <h2 className="mt-8 text-[clamp(40px,3.6vw,68px)] leading-[1.1]" style={{ fontFamily: DISPLAY, color: INK }}>
-            Introducing Alfie
+            Introducing <span style={{ color: "#949494" }}>Alfie</span>
           </h2>
           <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-[1.45]" style={{ color: GREY }}>
             Ask what changed, why it changed, and what to do next. Answers grounded in the records, prepared work
@@ -401,7 +401,7 @@ export default function AlfiePlatform() {
       {/* Steps as an editorial table */}
       <section className={`${GUTTER} py-28 md:py-44`}>
         <h2 className="text-[38px] font-medium leading-[1.12] md:text-[44px]" style={{ color: INK }}>
-          From Data to Decisions
+          From Data <span style={{ color: "#949494" }}>to Decisions</span>
         </h2>
         <div className="mt-16">
           {steps.map((step) => (
@@ -433,7 +433,7 @@ export default function AlfiePlatform() {
             <h2 className="text-[38px] font-medium leading-[1.12] md:text-[44px]" style={{ color: INK }}>
               Enterprise-Grade
               <br />
-              Controls
+              <span style={{ color: "#949494" }}>Controls</span>
             </h2>
             <p className="mt-6 max-w-[440px] text-[17px] leading-[1.5]" style={{ color: GREY }}>
               Intelligence that can act is only deployable when it can account for itself. The controls are part of

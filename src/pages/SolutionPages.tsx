@@ -20,7 +20,7 @@ import skyline from "@/assets/photos/skyline.jpg";
 /* The four solutions as project pages, one per product line and
    market Alfie serves. */
 
-const insurance: ProjectPageData = {
+export const insurance: ProjectPageData = {
   status: "Built, in development",
   disciplines: "Claims, Underwriting, Policy, Actuarial",
   titleWhite: "Insurance",

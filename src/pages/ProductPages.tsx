@@ -21,7 +21,7 @@ import towers from "@/assets/photos/towers.jpg";
 /* The four product capabilities as project pages. Product in the
    navigation is Intelligence, Assistant, Actions and Platform. */
 
-const intelligence: ProjectPageData = {
+export const intelligence: ProjectPageData = {
   status: "In development",
   disciplines: "Reading, Reasoning, Forecasting",
   titleWhite: "Intelligence",
