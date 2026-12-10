@@ -1,4 +1,4 @@
-import ProjectPage, { LegacyProjectPage, type ProjectPageData } from "@/components/alfie-platform/ProjectPage";
+import ProjectPage, { type ProjectPageData } from "@/components/alfie-platform/ProjectPage";
 import gradHero from "@/assets/grad-hero.jpg";
 import gradAuroraPink from "@/assets/grad-aurora-pink.jpg";
 import gradAuroraMint from "@/assets/grad-aurora-mint.jpg";
@@ -228,11 +228,11 @@ export function IntelligencePage() {
   return <ProjectPage data={intelligence} />;
 }
 export function AssistantPage() {
-  return <LegacyProjectPage data={assistant} />;
+  return <ProjectPage data={assistant} />;
 }
 export function ActionsPage() {
-  return <LegacyProjectPage data={actions} />;
+  return <ProjectPage data={actions} />;
 }
 export function PlatformPage() {
-  return <LegacyProjectPage data={platform} />;
+  return <ProjectPage data={platform} />;
 }

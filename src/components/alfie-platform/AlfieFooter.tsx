@@ -50,8 +50,6 @@ const footerCols: { title: string; links: { label: string; to?: string; href?: s
     links: [
       { label: "About", to: "/about" },
       { label: "Contact", to: "/contact" },
-      { label: "Sample 1", to: "/sample-1" },
-      { label: "Sample 2", to: "/sample-2" },
       { label: "LinkedIn", href: "https://www.linkedin.com" },
     ],
   },
