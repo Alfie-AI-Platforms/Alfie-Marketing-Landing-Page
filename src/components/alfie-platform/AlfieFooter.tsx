@@ -2,10 +2,10 @@ import alfieLogo from "@/assets/alfie-logo.png";
 import { Link } from "@/lib/router";
 import { GREY, GREY_SMALL, MARGIN, META } from "./design";
 
-/* Footer in the reference philosophy: same white ground, no top
-   rule, a long stretch of white above it, the mark large in the
-   left column and link columns on the grid. Headings and links are
-   the same grey at the same size; nothing is darker or bolder. */
+/* Footer: always a black section on every page, whatever the
+   page ground. No top rule, the mark large in the left column
+   and link columns on the grid. Headings and links are grey at
+   the same size; nothing is darker or bolder. */
 
 const footerCols: { title: string; links: { label: string; to?: string; href?: string }[] }[] = [
   {
@@ -58,7 +58,8 @@ const footerCols: { title: string; links: { label: string; to?: string; href?: s
 
 export default function AlfieFooter() {
   return (
-    <footer className={`${MARGIN} mt-40 pb-10 md:mt-[250px]`}>
+    <footer style={{ backgroundColor: "#000000", color: "#FFFFFF" }}>
+      <div className={`${MARGIN} pb-10 pt-32 md:pt-44`}>
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <img src={alfieLogo} alt="Alfie logo" className="h-14 w-auto" />
@@ -117,6 +118,7 @@ export default function AlfieFooter() {
             LinkedIn
           </a>
         </p>
+      </div>
       </div>
     </footer>
   );
