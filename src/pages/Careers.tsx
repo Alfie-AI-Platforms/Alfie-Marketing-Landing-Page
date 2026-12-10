@@ -19,10 +19,10 @@ import handshake from "@/assets/photos/handshake.jpg";
    philosophy, FAQ, and a talent community path. No invented
    awards, headcount or testimonials. */
 
-const INK = "#FAFAF8";
-const GREY = "#949494";
-const GREY_SMALL = "#757575";
-const HAIRLINE = "#2E2E2C";
+const INK = "#121211";
+const GREY = "#6B6B66";
+const GREY_SMALL = "#9A9A94";
+const HAIRLINE = "#E2E2DD";
 const GUTTER = "px-5 md:px-10 xl:px-32";
 const SANS = "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
@@ -128,14 +128,14 @@ function Roles() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search for a role"
           aria-label="Search for a role"
-          className="h-16 rounded-md bg-transparent px-5 text-[16px] outline-none placeholder:text-[#757575]"
+          className="h-16 rounded-md bg-transparent px-5 text-[16px] outline-none placeholder:text-[#9A9A94]"
           style={{ border: `1px solid ${HAIRLINE}`, color: INK }}
         />
         <select
           value={team}
           onChange={(e) => setTeam(e.target.value)}
           aria-label="Filter by team"
-          className="h-16 appearance-none rounded-md bg-black px-5 text-[16px] outline-none"
+          className="h-16 appearance-none rounded-md bg-[#FAFAF8] px-5 text-[16px] outline-none"
           style={{ border: `1px solid ${HAIRLINE}`, color: INK }}
         >
           {teams.map((t) => (
@@ -158,7 +158,7 @@ function Roles() {
               <Link
                 key={role.title}
                 to="/contact"
-                className="group grid items-baseline gap-2 rounded-lg px-4 py-6 transition-colors hover:bg-white/[0.04] md:grid-cols-[45%_25%_20%_10%] md:gap-6"
+                className="group grid items-baseline gap-2 rounded-lg px-4 py-6 transition-colors hover:bg-black/[0.04] md:grid-cols-[45%_25%_20%_10%] md:gap-6"
                 style={{ borderTop: `1px solid ${HAIRLINE}` }}
               >
                 <span className="text-[20px] font-medium">{role.title}</span>
@@ -188,8 +188,8 @@ function Roles() {
 export default function Careers() {
   const [openFaq, setOpenFaq] = useState(0);
   return (
-    <main className="min-h-screen" style={{ fontFamily: SANS, backgroundColor: "#000000", color: INK }}>
-      <Header />
+    <main className="min-h-screen" style={{ fontFamily: SANS, backgroundColor: "#FAFAF8", color: INK }}>
+      <Header light />
 
       <section className={`${GUTTER} pt-36 text-center md:pt-44`}>
         <Reveal>
@@ -207,7 +207,7 @@ export default function Careers() {
             <a
               href="#roles"
               className="inline-flex h-14 items-center rounded-md px-7 text-[16px] font-medium"
-              style={{ backgroundColor: INK, color: "#000000" }}
+              style={{ backgroundColor: INK, color: "#FAFAF8" }}
             >
               Explore Open Roles
             </a>
@@ -278,7 +278,7 @@ export default function Careers() {
                   src={value.image}
                   alt=""
                   loading="lazy"
-                  className="mt-8 aspect-[16/9] w-full rounded-lg object-cover saturate-[0.6] brightness-[0.85]"
+                  className="mt-8 aspect-[16/9] w-full rounded-lg object-cover saturate-[0.75]"
                 />
               </div>
             ))}
@@ -359,7 +359,7 @@ export default function Careers() {
           <Link
             to="/contact"
             className="mt-10 inline-flex h-14 items-center rounded-md px-7 text-[16px] font-medium"
-            style={{ backgroundColor: INK, color: "#000000" }}
+            style={{ backgroundColor: INK, color: "#FAFAF8" }}
           >
             Introduce Yourself
           </Link>

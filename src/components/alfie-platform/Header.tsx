@@ -56,13 +56,17 @@ const menus: { label: string; items: NavItem[] }[] = [
 
 const GLASS =
   "border border-white/[0.14] bg-black/[0.38] shadow-[0_12px_44px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl backdrop-saturate-150";
+const GLASS_LIGHT =
+  "border border-black/[0.08] bg-white/[0.66] shadow-[0_12px_44px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl backdrop-saturate-150";
 
-function Dropdown({ label, items }: { label: string; items: NavItem[] }) {
+function Dropdown({ label, items, darkText }: { label: string; items: NavItem[]; darkText?: boolean }) {
   return (
     <div className="group relative flex items-center">
       <button
         type="button"
-        className="flex items-center gap-1.5 py-2 text-[16px] text-white/90 transition-colors hover:text-white"
+        className={`flex items-center gap-1.5 py-2 text-[16px] transition-colors ${
+          darkText ? "text-black/80 hover:text-black" : "text-white/90 hover:text-white"
+        }`}
         aria-haspopup="true"
       >
         {label}
@@ -78,12 +82,12 @@ function Dropdown({ label, items }: { label: string; items: NavItem[] }) {
         </svg>
       </button>
       <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-        <div className={`min-w-60 rounded-2xl p-2 ${GLASS}`}>
+        <div className={`min-w-60 rounded-2xl p-2 ${darkText ? GLASS_LIGHT : GLASS}`}>
           {items.map((item) => (
             <Link
               key={item.label}
               to={item.to}
-              className="block rounded-xl px-3 py-2 text-[15px] text-white/85 transition-colors hover:bg-white/[0.09] hover:text-white"
+              className={`block rounded-xl px-3 py-2 text-[15px] transition-colors ${darkText ? "text-black/80 hover:bg-black/[0.05] hover:text-black" : "text-white/85 hover:bg-white/[0.09] hover:text-white"}`}
             >
               {item.label}
             </Link>
@@ -94,7 +98,7 @@ function Dropdown({ label, items }: { label: string; items: NavItem[] }) {
   );
 }
 
-export default function Header() {
+export default function Header({ light }: { light?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -119,29 +123,30 @@ export default function Header() {
   }, [open]);
 
   const compact = scrolled || open;
+  const darkText = Boolean(light);
 
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 ${MARGIN}`}>
         <div
           className={`flex items-center justify-between rounded-full transition-all duration-500 ease-out ${
-            compact ? `mt-3 px-5 py-2.5 md:mt-4 md:px-7 ${GLASS}` : "mt-5 border border-transparent px-0 py-2 md:mt-8"
+            compact ? `mt-3 px-5 py-2.5 md:mt-4 md:px-7 ${light ? GLASS_LIGHT : GLASS}` : "mt-5 border border-transparent px-0 py-2 md:mt-8"
           }`}
         >
-          <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-[19px] text-white">
+          <Link to="/" onClick={() => setOpen(false)} className={`flex items-center gap-2.5 text-[19px] ${darkText ? "text-black" : "text-white"}`}>
             <img src={alfieLogo} alt="Alfie logo" className="h-6 w-auto" />
             Alfie
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex">
             {menus.slice(0, 2).map((menu) => (
-              <Dropdown key={menu.label} label={menu.label} items={menu.items} />
+              <Dropdown key={menu.label} label={menu.label} items={menu.items} darkText={darkText} />
             ))}
-            <Link to="/developers" className="py-2 text-[16px] text-white/90 transition-colors hover:text-white">
+            <Link to="/developers" className={`py-2 text-[16px] transition-colors ${darkText ? "text-black/80 hover:text-black" : "text-white/90 hover:text-white"}`}>
               Developers
             </Link>
             {menus.slice(2).map((menu) => (
-              <Dropdown key={menu.label} label={menu.label} items={menu.items} />
+              <Dropdown key={menu.label} label={menu.label} items={menu.items} darkText={darkText} />
             ))}
           </nav>
 
@@ -150,14 +155,14 @@ export default function Header() {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              className="py-2 text-[16px] text-white lg:hidden"
+              className={`py-2 text-[16px] lg:hidden ${darkText ? "text-black" : "text-white"}`}
             >
               {open ? "Close" : "Menu"}
             </button>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="hidden rounded-full bg-white px-4 py-1.5 text-[14px] text-black transition-colors hover:bg-white/85 sm:block"
+              className={`hidden rounded-full px-4 py-1.5 text-[14px] transition-colors sm:block ${darkText ? "bg-black text-white hover:bg-black/85" : "bg-white text-black hover:bg-white/85"}`}
             >
               Talk to us
             </Link>
