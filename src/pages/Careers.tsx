@@ -22,7 +22,7 @@ import handshake from "@/assets/photos/handshake.jpg";
 const INK = "#121211";
 const GREY = "#6B6B66";
 const GREY_SMALL = "#9A9A94";
-const HAIRLINE = "#E2E2DD";
+const HAIRLINE = "#DDDAD2";
 const GUTTER = "px-5 md:px-10 xl:px-32";
 const SANS = "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
@@ -118,9 +118,13 @@ function Roles() {
     .filter((g) => g.items.length > 0);
 
   return (
-    <section id="roles" className={`${GUTTER} scroll-mt-24 py-28 md:py-40`}>
+    <section
+      id="roles"
+      className={`${GUTTER} scroll-mt-24 py-28 md:py-40`}
+      style={{ backgroundColor: "#000000", color: "#FAFAF8" }}
+    >
       <h2 className="text-[clamp(36px,3.4vw,56px)] font-medium leading-[1.12]">
-        Open Roles. <span style={{ color: GREY }}>Join the team building Alfie.</span>
+        Open Roles. <span style={{ color: "#949494" }}>Join the team building Alfie.</span>
       </h2>
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         <input
@@ -128,15 +132,15 @@ function Roles() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search for a role"
           aria-label="Search for a role"
-          className="h-16 rounded-md bg-transparent px-5 text-[16px] outline-none placeholder:text-[#9A9A94]"
-          style={{ border: `1px solid ${HAIRLINE}`, color: INK }}
+          className="h-16 rounded-md bg-transparent px-5 text-[16px] outline-none placeholder:text-[#757575]"
+          style={{ border: "1px solid #2E2E2C", color: "#FAFAF8" }}
         />
         <select
           value={team}
           onChange={(e) => setTeam(e.target.value)}
           aria-label="Filter by team"
-          className="h-16 appearance-none rounded-md bg-[#FAFAF8] px-5 text-[16px] outline-none"
-          style={{ border: `1px solid ${HAIRLINE}`, color: INK }}
+          className="h-16 appearance-none rounded-md bg-black px-5 text-[16px] outline-none"
+          style={{ border: "1px solid #2E2E2C", color: "#FAFAF8" }}
         >
           {teams.map((t) => (
             <option key={t} value={t}>
@@ -145,12 +149,12 @@ function Roles() {
           ))}
         </select>
       </div>
-      <p className="mt-6 text-[14px]" style={{ color: GREY_SMALL }}>
+      <p className="mt-6 text-[14px]" style={{ color: "#757575" }}>
         {visible.length} {visible.length === 1 ? "role" : "roles"}
       </p>
       {grouped.map((group) => (
         <div key={group.team} className="mt-12">
-          <p className="text-[15px] font-medium" style={{ color: GREY }}>
+          <p className="text-[15px] font-medium" style={{ color: "#949494" }}>
             {group.team}
           </p>
           <div className="mt-4">
@@ -158,14 +162,14 @@ function Roles() {
               <Link
                 key={role.title}
                 to="/contact"
-                className="group grid items-baseline gap-2 rounded-lg px-4 py-6 transition-colors hover:bg-black/[0.04] md:grid-cols-[45%_25%_20%_10%] md:gap-6"
-                style={{ borderTop: `1px solid ${HAIRLINE}` }}
+                className="group grid items-baseline gap-2 rounded-lg px-4 py-6 transition-colors hover:bg-white/[0.04] md:grid-cols-[45%_25%_20%_10%] md:gap-6"
+                style={{ borderTop: "1px solid #2E2E2C" }}
               >
                 <span className="text-[20px] font-medium">{role.title}</span>
-                <span className="text-[15px]" style={{ color: GREY }}>
+                <span className="text-[15px]" style={{ color: "#949494" }}>
                   {role.location}
                 </span>
-                <span className="text-[15px]" style={{ color: GREY }}>
+                <span className="text-[15px]" style={{ color: "#949494" }}>
                   {role.type}
                 </span>
                 <span className="text-[15px] font-medium md:text-right">
@@ -177,7 +181,7 @@ function Roles() {
         </div>
       ))}
       {visible.length === 0 && (
-        <p className="mt-12 text-[18px]" style={{ color: GREY }}>
+        <p className="mt-12 text-[18px]" style={{ color: "#949494" }}>
           No roles match that search. Try another team, or write to us below.
         </p>
       )}
@@ -188,7 +192,7 @@ function Roles() {
 export default function Careers() {
   const [openFaq, setOpenFaq] = useState(0);
   return (
-    <main className="min-h-screen" style={{ fontFamily: SANS, backgroundColor: "#FAFAF8", color: INK }}>
+    <main className="min-h-screen" style={{ fontFamily: SANS, backgroundColor: "#F1EFE9", color: INK }}>
       <Header light />
 
       <section className={`${GUTTER} pt-36 text-center md:pt-44`}>
@@ -207,7 +211,7 @@ export default function Careers() {
             <a
               href="#roles"
               className="inline-flex h-14 items-center rounded-md px-7 text-[16px] font-medium"
-              style={{ backgroundColor: INK, color: "#FAFAF8" }}
+              style={{ backgroundColor: INK, color: "#F1EFE9" }}
             >
               Explore Open Roles
             </a>
@@ -286,20 +290,24 @@ export default function Careers() {
         </div>
       </section>
 
-      <section id="process" className={`${GUTTER} scroll-mt-24 py-28 md:py-40`}>
+      <section
+        id="process"
+        className={`${GUTTER} scroll-mt-24 py-28 md:py-40`}
+        style={{ backgroundColor: "#000000", color: "#FAFAF8" }}
+      >
         <h2 className="text-[clamp(36px,3.4vw,56px)] font-medium leading-[1.12]">
-          How Hiring Works. <span style={{ color: GREY }}>No black box.</span>
+          How Hiring Works. <span style={{ color: "#949494" }}>No black box.</span>
         </h2>
         <div className="mt-16">
           {process.map((step) => (
             <div
               key={step.num}
               className="grid items-center gap-4 py-10 md:grid-cols-[38%_62%] md:py-12"
-              style={{ borderTop: `1px solid ${HAIRLINE}` }}
+              style={{ borderTop: "1px solid #2E2E2C" }}
             >
               <div>
                 <p className="text-[20px] font-medium">{step.title}</p>
-                <p className="mt-2 max-w-[480px] text-[16px] leading-[1.55]" style={{ color: GREY }}>
+                <p className="mt-2 max-w-[480px] text-[16px] leading-[1.55]" style={{ color: "#949494" }}>
                   {step.text}
                 </p>
               </div>
@@ -309,9 +317,9 @@ export default function Careers() {
         </div>
         <div className="grid gap-10 pt-16 lg:grid-cols-[38%_50%] lg:gap-[12%]">
           <h3 className="text-[30px] font-medium leading-[1.15]">
-            Compensation, <span style={{ color: GREY }}>in the open</span>
+            Compensation, <span style={{ color: "#949494" }}>in the open</span>
           </h3>
-          <p className="text-[18px] leading-[1.55]" style={{ color: GREY }}>
+          <p className="text-[18px] leading-[1.55]" style={{ color: "#949494" }}>
             Ranges are shared early, equity is explained in plain numbers, and the offer letter contains everything
             needed to decide without a follow-up call. Early-stage upside should never require faith to evaluate.
           </p>
@@ -359,7 +367,7 @@ export default function Careers() {
           <Link
             to="/contact"
             className="mt-10 inline-flex h-14 items-center rounded-md px-7 text-[16px] font-medium"
-            style={{ backgroundColor: INK, color: "#FAFAF8" }}
+            style={{ backgroundColor: INK, color: "#F1EFE9" }}
           >
             Introduce Yourself
           </Link>
